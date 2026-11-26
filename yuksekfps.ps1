@@ -29,12 +29,12 @@ Write-Host ""
 
 # Yardımcı Fonksiyon: Registry Ayarları
 function Set-Reg {
-    param($Path,$Name, $Value,$Type = "DWord")
-    if (-not (Test-Path $Path)) { New-Item -Path$Path -Force | Out-Null }
+    param($Path, $Name, $Value, $Type = "DWord")
+    if (-not (Test-Path $Path)) { New-Item -Path $Path -Force | Out-Null }
     if ($Name -eq "(Default)" -or $Name -eq "(default)") {
         Set-ItemProperty -Path $Path -Name "(default)" -Value $Value -ErrorAction SilentlyContinue
     } else {
-        Set-ItemProperty -Path $Path -Name$Name -Type $Type -Value$Value -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path $Path -Name $Name -Type $Type -Value $Value -ErrorAction SilentlyContinue
     }
 }
 
@@ -55,7 +55,7 @@ Write-Host ">>> [03/46] ADIM: BitLocker Kontrol Ediliyor ve Otomatik Sifreleme E
 try {
     if (Get-Command Get-BitLockerVolume -ErrorAction SilentlyContinue) {
         $bl = Get-BitLockerVolume -MountPoint "C:" -ErrorAction SilentlyContinue
-        if ($bl -and$bl.VolumeStatus -ne "FullyDecrypted") { Disable-BitLocker -MountPoint "C:" -ErrorAction SilentlyContinue }
+        if ($bl -and $bl.VolumeStatus -ne "FullyDecrypted") { Disable-BitLocker -MountPoint "C:" -ErrorAction SilentlyContinue }
     }
     Set-Reg -Path "HKLM:\SYSTEM\CurrentControlSet\Control\BitLocker" -Name "PreventDeviceEncryption" -Value 1
 } catch {}
@@ -65,7 +65,7 @@ Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "Di
 Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "DisableConsumerAccountStateContent" -Value 1
 Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "DisableCloudOptimizedContent" -Value 1
 
-Write-Host ">>> [05/46] ADIM: Teslim İyilestirme Kapatiliyor..." -ForegroundColor Yellow
+Write-Host ">>> [05/46] ADIM: Teslim Iyilestirme Kapatiliyor..." -ForegroundColor Yellow
 Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" -Name "DODownloadMode" -Value 0
 
 Write-Host ">>> [06/46] ADIM: Sag Tik Gorevi Sonlandir Ekleniyor..." -ForegroundColor Yellow
@@ -113,9 +113,9 @@ Set-Reg -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager" -
 Write-Host ">>> [17/46] ADIM: Arka Plan Uygulamalari Kapatiliyor..." -ForegroundColor Yellow
 Set-Reg -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" -Name "GlobalUserDisabled" -Value 1
 
-Write-Host ">>> [18/46] ADIM: IPv4 Öncelikli Hale Getiriliyor..." -ForegroundColor Yellow
+Write-Host ">>> [18/46] ADIM: IPv4 Oncelikli Hale Getiriliyor..." -ForegroundColor Yellow
 Set-Reg -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters" -Name "DisabledComponents" -Value 32
 
 Write-Host ">>> [19/46] ADIM: Edge Arka Plan Hizmetleri Kapatiliyor..." -ForegroundColor Yellow
 Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge" -Name "StartupBoostEnabled" -Value 0
-Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge
+Set-Reg -Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge" -Name "BackgroundModeEnabled" -Value 0
